@@ -1,0 +1,18 @@
+{
+  "name": "new_scenario",
+  "suite": "weather",
+  "tags": ["weather"],
+  "agent": "weather",
+  "live": {},
+  "turns": [
+    {
+      "user": "Your user message here",
+      "expect": {
+        "contains": ["literal string or /regex/ the reply must contain"],
+        "not_contains": ["what the reply must never contain"],
+        "rubric": "Subjective quality bar judged by an LLM on a 1-5 scale (live and drift modes only)",
+        "rubric_threshold": 4
+      }
+    }
+  ]
+}

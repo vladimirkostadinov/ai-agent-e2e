@@ -1,0 +1,42 @@
+{
+  "defaults": {
+    "max_steps": 10,
+    "timeout_s": 120
+  },
+  "judge": {
+    "provider": "mistral",
+    "model": "mistral-small-latest",
+    "temperature": 0.0,
+    "runs": 3,
+    "retries": 3
+  },
+  "modes": {
+    "stub": {
+      "llm": "stub",
+      "tags": [
+        "*"
+      ]
+    },
+    "replay": {
+      "llm": "cassette",
+      "tags": [
+        "*"
+      ]
+    },
+    "live": {
+      "llm": "real",
+      "tags": [
+        "*"
+      ],
+      "pass_rate_min": 0.85
+    },
+    "drift": {
+      "llm": "real",
+      "tags": [
+        "*"
+      ],
+      "pass_rate_min": 0.85
+    }
+  },
+  "suites": {}
+}

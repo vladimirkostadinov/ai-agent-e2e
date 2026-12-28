@@ -1,0 +1,19 @@
+{
+  "name": "mistral",
+  "description": "Mistral Chat API (api.mistral.ai), OpenAI-compatible wire format",
+  "wire": "openai-chat",
+  "defaults": {
+    "endpoint": "https://api.mistral.ai/v1/chat/completions",
+    "model": "mistral-small-latest",
+    "temperature": 0.0
+  },
+  "auth": {
+    "default": "bearer",
+    "schemes": {
+      "bearer": {
+        "env": "MISTRAL_API_KEY",
+        "headers": { "Authorization": "Bearer {token}" }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "name": "new_agent",
+  "description": "Local tool environment for a definition-driven agent. The runner executes environment/tools.py in-process; every tool registered there also needs a JSON schema in agents/<name>/*.json or the model never sees it. \"name\" defaults to the agent folder name if omitted."
+}

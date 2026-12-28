@@ -1,0 +1,30 @@
+{
+  "name": "new_provider",
+  "description": "Any OpenAI-compatible chat-completions API (Mistral, Azure OpenAI, OpenRouter, vLLM, Ollama, ...): one folder, zero code. Non-OpenAI wire format: add adapter.py with build(env, cfg, schemas) here and set \"wire\" to a custom label.",
+  "wire": "openai-chat",
+  "defaults": {
+    "endpoint": "https://api.your-provider.com/v1/chat/completions",
+    "model": "your-model-name",
+    "temperature": 0.0,
+    "max_steps": 10,
+    "remember": false,
+    "system_prompt": "optional: used only if neither the agent registry nor a scenario live.system_prompt sets one",
+    "retries": 3,
+    "retry_backoff_s": 2.0,
+    "auth": "optional: a scheme name from \"schemes\" below, overriding \"auth.default\"; usually omitted"
+  },
+  "auth": {
+    "default": "bearer",
+    "schemes": {
+      "bearer": {
+        "env": "YOUR_PROVIDER_TOKEN",
+        "headers": {"Authorization": "Bearer {token}"}
+      },
+      "api_key": {
+        "env": "YOUR_PROVIDER_API_KEY",
+        "headers": {"x-api-key": "{token}"}
+      },
+      "none": {"env": "", "headers": {}}
+    }
+  }
+}

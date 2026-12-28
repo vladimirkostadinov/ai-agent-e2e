@@ -1,0 +1,15 @@
+{
+  "driver": "http",
+  "description": "new agent. TWO MODES. Deployed: keep \"driver\": \"http\" and set \"url\" - the service owns its system prompt and the runner only POSTs the user message. Definition-driven: REMOVE \"driver\" and \"url\" - then \"system_prompt\", \"tools\", \"knowledge\" and \"skills\" below define the agent, the runner drives the model via the scenario's \"live\": {\"provider\": \"<name>\"} and executes agents/<name>/environment/tools.py locally. \"knowledge\" and \"skills\" are glob lists relative to this folder (matching files are injected into the system prompt, skills under a '# Skills' heading); a listed glob that matches nothing is a run error, so keep them [] until you add real files.",
+  "url": "http://127.0.0.1:8000/agent",
+  "request_message_field": "message",
+  "response_reply_field": "reply",
+  "response_tool_calls_field": "tool_calls",
+  "response_usage_field": "usage",
+  "headers": {},
+  "timeout_s": 120,
+  "system_prompt": "definition-driven mode only: the agent's identity. A scenario \"live\": {\"system_prompt\": ...} wins over this; otherwise this prompt (with knowledge/skills appended) is sent as the system message.",
+  "tools": ["example_tool"],
+  "knowledge": [],
+  "skills": []
+}
