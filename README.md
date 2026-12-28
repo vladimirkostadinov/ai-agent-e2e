@@ -381,6 +381,47 @@ runner itself drives the model and executes the local tools;
 failure (`on_tool_error`) for chaos testing. To compose several agents,
 see the Subagents section above and the `agents/orchestrator/` example.
 
+## Docker (optional)
+
+The runner needs only a Python interpreter, and the image reflects
+that: it contains just the engine, the `agent_e2e` package plus
+`run.py` and the license. Everything test-related (`config.json`,
+`scenarios/`, `agents/`, `providers/`, `templates/`) stays in your
+project folder and is mounted at run time:
+
+    docker build --build-arg VERSION=1.0.0 -t ai-agent-e2e:1.0.0 .
+
+Pass the same version in the tag and the label, and keep it equal to
+the package version (`python3 -c "import agent_e2e; print(agent_e2e.__version__)"`)
+and the git tag: one version per release, visible in `docker inspect`
+as `org.opencontainers.image.version`. A plain `docker build -t ai-agent-e2e .`
+still works; the label just reports `unversioned`.
+
+    docker run --rm -v "$(pwd):/workspace" \
+        ai-agent-e2e --suite weather --mode stub
+
+Live, record and drift need the Mistral key:
+
+    docker run --rm -v "$(pwd):/workspace" \
+        -e MISTRAL_API_KEY=your_key \
+        ai-agent-e2e --suite weather --record
+
+Notes:
+
+- One mount covers everything: the runner resolves config, scenarios,
+  agents, providers and templates from the working directory, so
+  cassettes, reports and anything it writes land in your project
+  folder on the host. Nothing disappears with the container.
+- The mounted project must contain `providers/` (used by live,
+  record, drift and the judge) and `templates/` (used by the
+  `--init-*` commands); both ship with the project.
+- `127.0.0.1` inside the container is the container itself. To reach
+  an agent deployed on the host, point the agent descriptor's `url`
+  at `http://host.docker.internal:8001/agent` (on Linux also pass
+  `--add-host=host.docker.internal:host-gateway`), or put the runner
+  and the agent on the same Docker network and use the service name.
+- On Windows PowerShell, use `${PWD}` instead of `$(pwd)`.
+
 ## Limitations (honest)
 
 - The agent service must be reachable while live tests run; replay needs
@@ -390,3 +431,7 @@ see the Subagents section above and the `agents/orchestrator/` example.
   scenario uses multiple turns against the same session.
 - The judge model has the same provider as the configured provider plugin;
   prefer a different (larger) model for judging to reduce self-grading bias.
+
+## License
+
+MIT. See the `LICENSE` file.
